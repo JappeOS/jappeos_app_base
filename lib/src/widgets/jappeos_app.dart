@@ -62,8 +62,7 @@ class JappeosApp extends StatefulWidget {
 }
 
 class _JappeosAppState extends State<JappeosApp> {
-  bool _init = false;
-  bool _themeAnim = false;
+  bool _firstFrameAllowed = false;
 
   @override
   Widget build(BuildContext context) {
@@ -80,11 +79,16 @@ class _JappeosAppState extends State<JappeosApp> {
         ],
         builder: (context, _) {
           final themeProvider = context.watch<ThemeProvider>();
-          if (themeProvider.initialized && !_init) {
-            final binding = WidgetsFlutterBinding.ensureInitialized();
-            binding.allowFirstFrame();
-            binding.addPostFrameCallback((_) => setState(() => _themeAnim = true));
-            _init = true;
+
+          // Deferred frames still build widgets. Mount the animated theme only
+          // once its initial value is known, so it never tweens from the placeholder.
+          if (!themeProvider.initialized) {
+            return const SizedBox.shrink();
+          }
+
+          if (!_firstFrameAllowed) {
+            WidgetsBinding.instance.allowFirstFrame();
+            _firstFrameAllowed = true;
           }
 
           return MediaQuery(
@@ -99,7 +103,7 @@ class _JappeosAppState extends State<JappeosApp> {
               theme: themeProvider.theme.light,
               darkTheme: themeProvider.theme.dark,
               themeMode: themeProvider.mode,
-              enableThemeAnimation: _themeAnim && widget.enableThemeAnimation,
+              enableThemeAnimation: widget.enableThemeAnimation,
               shortcuts: widget.shortcuts,
               actions: widget.actions,
               home: widget.home,
