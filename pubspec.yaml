@@ -1,0 +1,32 @@
+name: jappeos_app_base
+description: "Contains base widgets and tools used by JappeOS apps."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  shadcn_flutter:
+    git:
+      url: https://github.com/JappeOS/shadcn_flutter.git
+      ref: master
+
+  jappeos_services:
+    git:
+      url: https://github.com/JappeOS/jappeos_services.git
+      ref: dev
+
+  provider: ^6.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
