@@ -19,8 +19,8 @@ import 'package:shadcn_flutter/shadcn_flutter.dart';
 extension ThemeDataExt on ThemeData {
   static ThemeData fromJson(final Map<String, dynamic> json) => ThemeData(
     colorScheme: ColorScheme.fromMap(json['colorScheme']),
-    radius: json['radius'],
-    surfaceOpacity: json['surfaceOpacity'],
-    surfaceBlur: json['surfaceBlur'],
+    radius: (json['radius'] as num).toDouble(),
+    surfaceOpacity: (json['surfaceOpacity'] as num?)?.toDouble(),
+    surfaceBlur: (json['surfaceBlur'] as num?)?.toDouble(),
   );
 }
