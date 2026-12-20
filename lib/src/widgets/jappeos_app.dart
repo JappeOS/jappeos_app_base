@@ -63,6 +63,7 @@ class JappeosApp extends StatefulWidget {
 
 class _JappeosAppState extends State<JappeosApp> {
   bool _init = false;
+  bool _themeAnim = false;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +83,7 @@ class _JappeosAppState extends State<JappeosApp> {
           if (themeProvider.initialized && !_init) {
             final binding = WidgetsFlutterBinding.ensureInitialized();
             binding.allowFirstFrame();
+            binding.addPostFrameCallback((_) => setState(() => _themeAnim = true));
             _init = true;
           }
 
@@ -97,7 +99,7 @@ class _JappeosAppState extends State<JappeosApp> {
               theme: themeProvider.theme.light,
               darkTheme: themeProvider.theme.dark,
               themeMode: themeProvider.mode,
-              enableThemeAnimation: widget.enableThemeAnimation,
+              enableThemeAnimation: _themeAnim && widget.enableThemeAnimation,
               shortcuts: widget.shortcuts,
               actions: widget.actions,
               home: widget.home,
