@@ -31,9 +31,9 @@ sealed class FallbackTheme {
       colorScheme: dark
           ? _getDarkDefaultColor(subsurfaceOpacity)
           : _getLightDefaultColor(subsurfaceOpacity),
-      radius: 0.9,
-      surfaceOpacity: 0.6,
-      surfaceBlur: 30,
+      radius: 0,
+      surfaceOpacity: 0,
+      surfaceBlur: 0,
     );
   }
 
